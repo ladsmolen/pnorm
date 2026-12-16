@@ -1,0 +1,9 @@
+[package]
+name = "pnorm"
+version = "0.1.0"
+edition = "2021"
+authors = ["Maja Forsberg"]
+description = "Lexical path normalizer with traversal detection"
+license = "MIT"
+
+[dependencies]
