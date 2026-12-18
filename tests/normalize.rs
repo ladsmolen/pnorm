@@ -32,3 +32,25 @@ fn empty_and_dot_become_dot() {
     assert_eq!(normalize(".").path, ".");
     assert_eq!(normalize("a/..").path, ".");
 }
+
+#[test]
+fn plain_path_has_no_traversal() {
+    let got = normalize("webhooks/2024/payload.json");
+    assert_eq!(got.path, "webhooks/2024/payload.json");
+    assert!(!got.traversal);
+}
+
+#[test]
+fn absolute_single_slash() {
+    let got = normalize("///");
+    assert_eq!(got.path, "/");
+    assert!(!got.traversal);
+    assert!(got.absolute);
+}
+
+#[test]
+fn cannot_escape_absolute_root() {
+    let got = normalize("/..");
+    assert_eq!(got.path, "/");
+    assert!(got.traversal);
+}
